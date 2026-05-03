@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Nexora X</title>
+  <style>
+    body {
+      background: #0f0f0f;
+      color: white;
+      font-family: Arial;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      margin: 0;
+    }
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+    }
+    .msg {
+      margin: 10px 0;
+    }
+    .user { color: #00ffcc; }
+    .bot { color: #ffffff; }
+    #inputArea {
+      display: flex;
+      padding: 10px;
+      background: #1a1a1a;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      background: #333;
+      color: white;
+    }
+    button {
+      padding: 10px;
+      background: #00ffcc;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<div id="chat"></div>
+
+<div id="inputArea">
+  <input id="input" placeholder="Ask Nexora..." />
+  <button onclick="send()">Send</button>
+</div>
+
+<script>
+function send() {
+  const input = document.getElementById("input");
+  const chat = document.getElementById("chat");
+
+  const userMsg = input.value;
+  if (!userMsg) return;
+
+  chat.innerHTML += `<div class="msg user">You: ${userMsg}</div>`;
+  chat.innerHTML += `<div class="msg bot">Nexora: I'm alive now 🔥</div>`;
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
